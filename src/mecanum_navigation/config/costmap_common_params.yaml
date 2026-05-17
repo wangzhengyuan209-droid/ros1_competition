@@ -1,0 +1,19 @@
+# 通用代价地图配置
+obstacle_range: 4.0        # 检测障碍物的最大范围
+raytrace_range: 5.0        # 射线追踪清除障碍物的范围
+footprint: [[0.40, 0.40], [0.40, -0.40], [-0.40, -0.40], [-0.40, 0.40]]  # 机器人轮廓
+inflation_radius: 0.10      # 障碍物膨胀半径
+cost_scaling_factor: 10.0   # 代价缩放因子
+
+update_frequency: 2.0  # 降低更新频率（原5.0）
+publish_frequency: 1.0  # 降低发布频率
+
+static_map: true        # 使用静态地图
+
+obstacle_layer:
+  observation_sources: scan  # 统一使用scan
+  scan:
+    data_type: LaserScan
+    topic: /scan
+    marking: true
+    clearing: true
